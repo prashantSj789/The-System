@@ -15,8 +15,8 @@ def utc_now() -> datetime:
 
 app = FastAPI(title="The System AI Service", version="0.1.0")
 
-_api_key = "AIzaSyDSKvtRAqC7GtDBFKw6PWO163-M6rAlcsw"
-_client = GeminiClient(api_key="AIzaSyDSKvtRAqC7GtDBFKw6PWO163-M6rAlcsw")
+_api_key = ""
+_client = GeminiClient(api_key="")
 
 
 @app.post("/generate-quests", response_model=QuestGenerationResult)
