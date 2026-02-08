@@ -50,5 +50,17 @@ func (s *PostgresStore) Close() error {
 }
 
 func (s *PostgresStore) Init() error {
-	return s.DB.AutoMigrate(&models.Player{}, &models.PlayerStats{}, &models.Goal{}, &models.Quest{}, &models.QuestAssignment{}, &models.QuestAttempt{}, &models.Title{})
+	return s.DB.AutoMigrate(
+		&models.Player{},
+		&models.PlayerStats{},
+		&models.Goal{},
+		&models.Quest{},
+		&models.Task{},
+		&models.QuestAssignment{},
+		&models.QuestAttempt{},
+		&models.OutboxEvent{},
+		&models.XPTransaction{},
+		&models.Penalty{},
+		&models.Title{},
+	)
 }

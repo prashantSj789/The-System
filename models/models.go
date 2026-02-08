@@ -11,15 +11,16 @@ type Player struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 
-	Level     int
-	TotalXP   int
-	Rank      string
+	Level         int
+	TotalXP       int
+	Rank          string
+	CurrentStreak float64
 
 	Titles []Title `gorm:"many2many:player_titles"`
 }
 
 type PlayerStats struct {
-	ID        uuid.UUID `gorm:"type:uuid;primaryKey"`
+	ID       uuid.UUID `gorm:"type:uuid;primaryKey"`
 	PlayerID uuid.UUID `gorm:"type:uuid;uniqueIndex"`
 
 	Strength     int
@@ -29,7 +30,7 @@ type PlayerStats struct {
 	Focus        int
 }
 type Goal struct {
-	ID        uuid.UUID `gorm:"type:uuid;primaryKey"`
+	ID       uuid.UUID `gorm:"type:uuid;primaryKey"`
 	PlayerID uuid.UUID `gorm:"type:uuid;index"`
 
 	Title    string
@@ -62,9 +63,13 @@ type QuestAttempt struct {
 
 	PlayerID          uuid.UUID `gorm:"type:uuid;index"`
 	QuestAssignmentID uuid.UUID `gorm:"type:uuid;index"`
+	TaskID            uuid.UUID `gorm:"type:uuid;index"`
 
 	Proof       string
 	AIScore     float64
+	Confidence  float64
+	SuggestedXP int
+	Reasoning   string
 	AIFeedback  string
 	FraudFlag   bool
 	Status      string // pending, approved, rejected
@@ -86,9 +91,9 @@ type Penalty struct {
 
 	PlayerID uuid.UUID `gorm:"type:uuid;index"`
 
-	Type      string // xp_loss, stat_decay, forced_quest
-	Value     int
-	Reason    string
+	Type   string // xp_loss, stat_decay, forced_quest
+	Value  int
+	Reason string
 
 	CreatedAt time.Time
 }
@@ -98,4 +103,3 @@ type Title struct {
 	Name        string
 	Description string
 }
- 

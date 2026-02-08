@@ -1,0 +1,220 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "The System API",
+    "version": "0.1.0"
+  },
+  "servers": [
+    { "url": "http://localhost:8080" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    { "bearerAuth": [] }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/players/register": {
+      "post": {
+        "summary": "Register player",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rank": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "player_id": { "type": "string" },
+                    "token": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/players/stats": {
+      "post": {
+        "summary": "Create stats",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "strength": { "type": "integer" },
+                  "agility": { "type": "integer" },
+                  "intelligence": { "type": "integer" },
+                  "discipline": { "type": "integer" },
+                  "focus": { "type": "integer" }
+                },
+                "required": ["strength", "agility", "intelligence", "discipline", "focus"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" }
+        }
+      },
+      "put": {
+        "summary": "Update stats",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "strength": { "type": "integer" },
+                  "agility": { "type": "integer" },
+                  "intelligence": { "type": "integer" },
+                  "discipline": { "type": "integer" },
+                  "focus": { "type": "integer" }
+                },
+                "required": ["strength", "agility", "intelligence", "discipline", "focus"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Updated" }
+        }
+      }
+    },
+    "/players/goals": {
+      "post": {
+        "summary": "Create goal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "category": { "type": "string" },
+                  "target": { "type": "string" },
+                  "priority": { "type": "integer" }
+                },
+                "required": ["title", "category", "target", "priority"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" }
+        }
+      },
+      "get": {
+        "summary": "List goals",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/players/me": {
+      "get": {
+        "summary": "Get player profile",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/players/quests/today": {
+      "get": {
+        "summary": "Get today's quests",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/players/assignments": {
+      "get": {
+        "summary": "List assignments",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/quests/request": {
+      "post": {
+        "summary": "Request AI-generated quests",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "count": { "type": "integer" },
+                  "history_summary": { "type": "string" },
+                  "weaknesses": { "type": "array", "items": { "type": "string" } },
+                  "additional_hints": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Queued" }
+        }
+      }
+    },
+    "/attempts/submit": {
+      "post": {
+        "summary": "Submit task proof",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assignment_id": { "type": "string" },
+                  "task_id": { "type": "string" },
+                  "proof": { "type": "string" },
+                  "metrics": { "type": "object" }
+                },
+                "required": ["assignment_id", "task_id", "proof"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Queued" }
+        }
+      }
+    }
+  }
+}
